@@ -1,574 +1,2145 @@
 <!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
+<title>{Title}</title>
  
-<!--
- 
-    ALL-IN-ONE: NEPENTHE
-        by alydae
-        
-        released: june 25, 2017
-        last updated: november 19, 2024
-        
-            - do not steal any part of this code
-            - do not even TOUCH the credit
-            - direct questions to enchantedthemes.tumblr.com
-            
-        if you only want an individual page of a particular section, links to the codes of them are available on the theme post.
-            
-    thank you for using!!!
-
--->
- 
-<title>explore</title>
 <link rel="shortcut icon" href="{Favicon}">
+<link rel="alternate" type="application/rss+xml" href="{RSS}">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- custom font -->
+<!----
+                  _________ 
+                /           \
+               |   __    __  |
+               |  |__|  |__| |   NYLAH PAGE BY SAGE / PHANTOMCODES
+               |             |   //phantomcodes.tumblr.com
+               |  _   _   _  |
+               |_| |_| |_| |_|
 
-<link href='https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic,700,700italic' rel='stylesheet' type='text/css'> 
+SEARCH 'EDIT HERE'
+- theme guide: //phantomcodes.tumblr.com/nylahguide
 
-<link href=“//use.fontawesome.com/releases/v6.5.1/css/all.css” rel=“stylesheet”>
-<link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
-<link rel="stylesheet" href="https://static.tumblr.com/z8dfaik/0QOory6g1/nepenthe.css" type="text/css">
- 
-<style type="text/css">
+CREDITS:
+    - phosphor icons / phosphoricons.com
+    - tabler icons / //tabler-icons.io/
+    - tippy.js tooltips / //atomiks.github.io/tippyjs/
+    - bunny fonts / //fonts.bunny.net/
+    - carousel tutorial by yeolithm / //yeolithm.com/carousel/tutorial
+    - css popups by glenthemes / //github.com/glenthemes/css-popups
 
-/*-- selection --*/
+---->
 
-::-moz-selection { background:var(--accent); color:var(--title); }
-::selection { background:var(--accent); color:var(--title); }
+<!---- JQUERY ---->
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
 
-/*-- scrollbar --*/
+<!----- BUNNY FONTS ---->
+<link rel="preconnect" href="//fonts.bunny.net">
+<link href="//fonts.bunny.net/css?family=Quicksand:300,400,500,600,700,800,300i,400i,500i,600i,700i,800i" rel="stylesheet" />
+<link href="//fonts.bunny.net/css?family=albert-sans:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet" />
+<link href="//fonts.bunny.net/css?family=Archivo:300,400,500,600,700,800,300i,400i,500i,600i,700i,800i" rel="stylesheet" />
+<link href="//fonts.bunny.net/css?family=Poppins:300,400,500,600,700,800,300i,400i,500i,600i,700i,800i" rel="stylesheet" />
 
-::-webkit-scrollbar {  
-    width:1px;  
-    height:2px;
-}  
-   
-::-webkit-scrollbar-thumb { background-color:var(--text); }
- 
-/*-- tooltips --*/
+<!---- ICONS ---->
+<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"/>
+<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css"/>
+<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"/>
+<script src="//pull.cappuccicons.com/cpf.js"></script>
 
-#s-m-t-tooltip {
-    color:var(--text);
-    background-color:var(--background);
-    font-size:calc(var(--font-size) - 2px);
-    font-family:'Open Sans', helvetica, sans-serif;
-    letter-spacing:1px;
-    text-transform:uppercase;
-    text-align:center;
-    position:absolute;
-    padding:0px 5px 0px 5px;
-    margin-top:30px;
-    border:1px solid var(--borders);
-    z-index:9999;
-}
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.41.1/tabler-icons.min.css">
 
-/*-- tumblr controls --*/
+<!---- TOOLTIPS ---->
+<script src="//unpkg.com/popper.js@1"></script>
+<script src="//unpkg.com/tippy.js@5/dist/tippy-bundle.iife.js"></script>
 
-.tmblr-iframe, .iframe-controls–desktop {
-    display:none!important;
-}
+<!--- CSS POPUPS / GLENTHEMES --->
+<link href="//glenthemes.github.io/css-popups/core.min.css" rel="stylesheet">
 
-/*-- change all variables here --*/
+<!--- day/night --->
+<script>
+const storedTheme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+if (storedTheme) document.documentElement.setAttribute("data-theme", storedTheme);
+</script>
 
+<!------- CSS -------->
+<style>
+
+/* theme options - common */
 :root {
-    --background:#fff;
-    --accent:#fafafa;
-    --text:#666;
-    --links:#444;
-    --links-hover:#bad1e7;
-    --title:#222;
-    --borders:#eee;
-    --font-size:10px;
+    --Spacing:1rem;
+    
+    /* EDIT HERE: FONTS & CORNERS */
+    --Corners:10px;
+    --BodyFont:'Albert Sans';
+    --TitleFont:'Poppins';
+    /* make sure to find & replace these fonts if you change them */
+
+    /* opacity settings */
+    --ColorLessOpaqueBackground:rgb(from var(--ColorBackground) r g b / .85);
+    --ColorOpaqueBackground:rgb(from var(--ColorBackground) r g b / .5);
+    --ColorOpaquePosts:rgb(from var(--ColorPosts) r g b / .85);
+    --ColorMoreOpaquePosts:rgb(from var(--ColorPosts) r g b / .5);
+    
+    --ColorOpaqueAccentOne:rgb(from var(--ColorAccentOne) r g b / .3);
+    --ColorOpaqueAccentTwo:rgb(from var(--ColorAccentTwo) r g b / .3);
+    --ColorLessOpaqueAccentOne:rgb(from var(--ColorAccentOne) r g b / .75);
+    --ColorLessOpaqueAccentTwo:rgb(from var(--ColorAccentTwo) r g b / .75);
+    
+    
+    --ColorOpaqueTooltipBG:rgb(from var(--ColorTooltipBG) r g b / .75);
 }
 
-/*-- common --*/
-
-#sidebar, div.tab button, .tabcontent, .facts h2, .blogs a, .media i, .question i, .q, .an, .tbox, .tags a, .blog {
-    border:1px solid var(--borders)
+/* theme options - day/night */
+:root, html[data-theme='light'] {
+    --LightOn: flex;
+    --LightOff: none;
+    
+    /* EDIT HERE: DAY MODE COLORS */
+    --ColorBackground:#e8e8e8;
+    --ColorPosts:#fafafa;
+    --ColorBorders:#dadada;
+    --ColorTitle:#222;
+    --ColorText:#555;
+    --ColorAccentOne:#cd6a60;
+    --ColorAccentTwo:#c75c8c;
+    --ColorTooltip:#fff;
+    --ColorTooltipBG:#333;
+    
+    --ColorPopUpBG:#888;
+    --ColorPreText:#222;
+    --ColorPreTextBold:#000;
+    --ColorPreBackground:#ccc;
+    --ColorOpacity: rgba(255,255,255,.1);
+    --ColorReverseOpacity: rgba(0,0,0,.1);
+}
+html[data-theme='dark'] {
+    --LightOn: none;
+    --LightOff: flex;
+    
+    /* EDIT HERE: NIGHT MODE COLORS */
+    --ColorBackground:#2a2a2a;
+    --ColorPosts:#3a3a3a;
+    --ColorBorders:#444;
+    --ColorTitle:#eee;
+    --ColorText:#ccc;
+    --ColorAccentOne:#f3a59e;
+    --ColorAccentTwo:#ea9abe;
+    --ColorTooltip:#eee;
+    --ColorTooltipBG:#111;
+    
+    --ColorPopUpBG:#000;
+    --ColorPreText:#ccc;
+    --ColorPreTextBold:#eee;
+    --ColorPreBackground:#111;
+    --ColorOpacity: rgba(0,0,0,.1);
+    --ColorReverseOpacity: rgba(255,255,255,.1);
+}
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *:before,
+html.theme-transition *:after {
+  transition: 0s !important;
+  transition-delay: 0 !important;
 }
 
-blockquote { border-left:1px solid var(--borders); }
-.t, #sidebar img, h1, .facts, .box { border-bottom:1px solid var(--borders); }
-.facts, .info { border-right:1px solid var(--borders); }
+.light-on{
+    display: var(--LightOn);
+}
+.light-off{
+    display: var(--LightOff); 
+}
 
-/*-- general customisation --*/
+/* theme options - style popups */
+:root {
+  --Popup-Fade-Speed:420ms;
+  --Popup-Z-Index:99999999; /* required */
+  --Popup-BG-Color:var(--ColorPopUpBG);
+  --Popup-BG-Color-Transparency:65%;
+  --Popup-BG-Blur:5px;
+  --Popup-Width:500px; /* required */
+  --Popup-Max-Height:calc(100vh - 6rem);
+  --Popup-Padding:20px;
+  --Popup-Contents-BG:var(--ColorPosts);
+}
+
+/*--- TOOLTIPS ---*/
+.tippy-tooltip.custom-theme {
+    font-size:.925em;
+    font-weight:500;
+    color:var(--ColorTooltip);
+    text-transform:lowercase;
+    text-align:center;
+    background:var(--ColorTooltipBG);
+    border-radius:var(--Corners);
+    box-shadow:0 2px 2px rgba(0,0,0,.1);
+}
+
+/*--- TEXT SELECTION ---*/
+::-moz-selection { /* Code for Firefox */
+    color:var(--ColorPosts);
+    background:var(--ColorAccentOne);
+}
+
+::selection {
+    color:var(--ColorPosts);
+    background:var(--ColorAccentOne);
+}
+
+* {box-sizing:border-box;}
 
 body {
-    color:var(--text);
-    background-color:var(--accent);
-    font-family:'Open Sans', helvetica, sans-serif; 
-    font-size:var(--font-size); 
+    font-family:var(--BodyFont), sans-serif;
+    font-size:15px;
+    color:var(--ColorText);
+    line-height:140%;
+    word-wrap:break-word;
+    letter-spacing:.04em;
+    margin:0;
+    background-color:var(--ColorBackground);
+}
+body {
+  opacity:1;
+  transition:.75s opacity;
 }
 
-a { color:var(--links); }
-a:hover { color:var(--links-hover); }
+body.fade-out {
+  opacity:0;
+  transition:none;
+}
+html {background-color:var(--ColorBackground);}
 
-b, strong { font-weight:700; var(--title); }
-h1 { color:var(--title); } 
-
-/*-- sidebar --*/
-
-#sidebar { background:var(--background); }
-
-/*-- tabs --*/
-
-div.tab button { background:var(--background); }
-
-div.tab button:hover { 
-    background-color:var(--accent); /* tabs hover background colour */
-    color:var(--links-hover); /* tabs hover text colour */
+a {
+    color:var(--ColorAccentOne); 
+    text-decoration:none;
+    -webkit-transition: all 0.4s;
+    -moz-transition: all 0.4s;
+    -ms-transition: all 0.4s;
+    -o-transition: all 0.4s;
+    transition: all 0.4s;
 }
 
-div.tab button.active { 
-    background-color:var(--accent); /* selected tab background colour */
-    color:var(--links-hover); /* selected tab text colour */
+a:hover {
+    color:var(--ColorAccentTwo);
+    -webkit-transition: all 0.4s;
+    -moz-transition: all 0.4s;
+    -ms-transition: all 0.4s;
+    -o-transition: all 0.4s;
+    transition: all 0.4s;
 }
 
+blockquote {
+    margin-top:0;
+    margin-left:1em;
+    padding-left:.75em;
+    border-left:1.5px solid var(--ColorBorders);
+}
+blockquote p {padding:0!important;}
 
-/*-- ABOUT --*/
+ul {list-style-type:circle; margin-bottom:0; padding-right:.5rem;}
+ol {list-style-type:decimal-leading-zero;}
+li {list-style-type:circle;}
+li::marker {color:var(--ColorAccentOne)}
 
-.about { background:var(--background); 
+small {font-size:.95em;}
+big {font-size:1.1em;}
 
-h3 { color:var(--title); }
+h1, h2, h3 {font-family:var(--TitleFont), sans-serif;}
 
-.facts h2 { background:var(--accent); }
+button {font-size:1em;}
 
-.blogs a { 
-    background:var(--accent);
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis; 
+hr {
+    height:1px;
+    border:none;
+    box-shadow:none;
+    background:var(--ColorBorders);
 }
 
-.blogs a:hover, .media i:hover { background:var(--background); } 
+pre {
+    font-size:.875em;
+    color:var(--ColorPreText);
+    line-height:160%;
+    word-wrap:break-word!important;
+    white-space:pre-wrap;
+    padding:.5rem;
+    background:var(--ColorPreBackground);
+    border-radius:5px;
+}
+pre b {color:var(--ColorPreTextBold);}
+pre.small {display:inline-block; width:fit-content; margin:0; padding:.25rem; line-height:1em;}
 
-.media i { background:var(--accent); } 
+b, strong {
+    color:var(--ColorTitle);
+    font-weight:800;
+}
+ 
+b a:hover {
+    color:var(--ColorAccentTwo);
+    -webkit-transition: all 0.4s;
+    -moz-transition: all 0.4s;
+    -ms-transition: all 0.4s;
+    -o-transition: all 0.4s;
+    transition: all 0.4s;
+}
 
+/* common link effects */
+.popup-inner.updates a, .about-text a {
+    display:inline-block;
+    position:relative;
+    line-height:140%;
+    text-decoration:1.5px underline var(--ColorBorders);
+    text-underline-offset:3.5px;
+}
+.popup-inner.updates a:after, .about-text a:after {
+    content: '';
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:1.5px;
+    background:var(--ColorAccentTwo);
+    transform:scaleX(0);
+    transform-origin:right;
+    transition: transform 0.3s ease-out;
+}
+.popup-inner.updates a:hover:after, .about-text a:hover:after {
+    transform: scaleX(1);
+    transform-origin:left;
+}
 
-/*-- FAQ + MESSAGE --*/
+/*-- CREDIT: DO NOT TOUCH --*/
+a#credit {}
+a#credit:hover {}
+a#credit i {}
+a#credit:hover i {
+    -webkit-animation-duration: 2s;
+    animation-duration: 2s;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+    -webkit-animation-timing-function: ease-in-out;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count:infinite;
+    -webkit-animation-iteration-count:infinite;
+    animation-name: bounce;
+    -moz-animation-name: bounce;
+}
 
-.faq { background:var(--background); }
+@keyframes bounce {
+	0% {
+		-webkit-transform: translateY(0px);
+		-ms-transform:     translateY(0px);
+		transform:         translateY(0px)
+	}
+	25% {
+		-webkit-transform: translateY(-3px);
+		-ms-transform:     translateY(-3px);
+		transform:         translateY(-3px)
+	}
+	50% {
+		-webkit-transform: translateY(0px);
+		-ms-transform:     translateY(0px);
+		transform:         translateY(0px)
+	}
+	75% {
+		-webkit-transform: translateY(-3px);
+		-ms-transform:     translateY(-3px);
+		transform:         translateY(-3px)
+	}
+	100% {
+		-webkit-transform: translateY(0px);
+		-ms-transform:     translateY(0px);
+		transform:         translateY(0px)
+	}
+}
 
-.question i {
-    width:calc(var(--font-size) + 4px);
+/* TUMBLR CONTROLS */
+a#controlsbutton {
+    display:flex;
+    justify-content:center;
+    aling-items:center;
+    cursor:help;
+}
+body.controls-click a#controlsbutton i {color:var(--ColorAccentTwo);}
+a#controlsbutton i {}
+a#controlsbutton:hover i {
+    -webkit-animation-duration: 1.5s;
+    animation-duration: 1.5s;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+    -webkit-animation-timing-function: ease-in-out;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count:1;
+    -webkit-animation-iteration-count:1;
+    animation-name:tumblrcontrols;
+    -moz-animation-name:tumblrcontrols;
+}
+
+@keyframes tumblrcontrols {
+	45% {
+		-webkit-transform: rotate(180deg);
+		-ms-transform:     rotate(180deg);
+		transform:         rotate(180deg);
+	}
+	55% {
+		-webkit-transform: rotate(180deg);
+		-ms-transform:     rotate(180deg);
+		transform:         rotate(180deg);
+	}
+	100% {
+		-webkit-transform: rotate(360deg);
+		-ms-transform:     rotate(360deg);
+		transform:         rotate(360deg);
+	}
+}
+
+.tmblr-iframe-compact .tmblr-iframe--unified-controls {
+    transform:scale(.65);
+    margin-top:3rem;
+    opacity:0;
+    visibility:hidden;
+    z-index:999999999!important;
+}
+
+body.controls-click iframe.tmblr-iframe {
+    opacity:1.0;
+    visibility:visible;
+    -webkit-transition: all 0.5s;
+    -moz-transition: all 0.5s;
+    -ms-transition: all 0.5s;
+    -o-transition: all 0.5s;
+    transition: all 0.5s;
+}
+
+/* MAIN STYLING */
+main {
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+#containerwrap {
+    position:relative;
+    width:calc(100% - 2rem);
+    max-width:900px;
+    max-height:calc(100vh - 1rem);
+}
+
+#container {
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    background:var(--ColorMoreOpaquePosts);
+    border-radius:var(--Corners);
+    border:1px solid var(--ColorOpaquePosts);
+}
+
+.carousel-header {
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:1rem;
+    padding:1rem;
+}
+a.profiletitle {
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.25rem;
+}
+a.profiletitle img {
+    width:1.5rem;
+    height:1.5rem;
+    object-fit:cover;
+    border-radius:100%;
+}
+a.profiletitle b {
+    font-family:var(--TitleFont), sans-serif;
+    font-size:1.1em;
+    color:var(--ColorTitle);
+}
+a.profiletitle i {font-size:1.2em; color:var(--ColorAccentTwo);}
+
+.profileicons {
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:.25rem;
+}
+.profileicons a {
+    width:2rem;
+    height:2rem;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:100%;
+}
+.profileicons a:hover {background:var(--ColorOpaqueAccentTwo);}
+.profileicons a i {
+    font-size:1.3em;
+    color:var(--ColorTitle);
+    transition:all 0.4s ease-in-out;
+}
+.profileicons a:hover i {color:var(--ColorAccentTwo); text-shadow:0 1px var(--ColorOpaquePosts);}
+
+/* DAY/NIGHT */
+button#theme-toggle {
+    outline:none;
+    border:none;
+    padding:0;
+    background:transparent;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+button#theme-toggle span {
+    position:relative;
+    width:2rem;
+    height:2rem;
+    justify-content:center;
+    align-items:center;
+    border-radius:100%;
+    cursor:help;
+    transition:all 0.4s ease-in-out;
+}
+button#theme-toggle:hover span {background:var(--ColorOpaqueAccentTwo);}
+button#theme-toggle i {
+    font-size:1.3em;
+    color:var(--ColorTitle);
+    transition:all 0.4s ease-in-out;
+}
+button#theme-toggle:hover i {
+    color:var(--ColorAccentTwo);
+    text-shadow:0 1px var(--ColorOpaquePosts);
+    -webkit-animation-duration: .75s;
+    animation-duration: .75s;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+    -webkit-animation-timing-function: ease-in-out;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count:1;
+    -webkit-animation-iteration-count:1;
+    animation-name:daynight;
+    -moz-animation-name:daynight;
+}
+
+@keyframes daynight {
+	50% {
+		-webkit-transform: scaleX(-1);
+		-ms-transform:     scaleX(-1);
+		transform:         scaleX(-1);
+	}
+}
+
+/*-- CAROUSEL TOP / PROFILE --*/
+.carousel-top {
+    position:relative;
+    width:inherit;
+    height:fit-content;
+    overflow:auto;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+.profile-info {
+    width:100%;
+    max-width:700px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:1rem;
+    padding:0 1rem .75rem 1rem;
+}
+.profileimg {
+    width:160px!important;
+    height:160px!important;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.profileimg img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:100%;
+}
+
+.profilewrap {
+    width:100%;
+    max-width:calc(100% - 160px - 1rem);
+    display:flex;
+    flex-direction:column;
+}
+.profilename {
+    font-family:var(--TitleFont), sans-serif;
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.25rem;
+}
+.profilename img {
+    width:100px!important;
+    height:100px!important;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    object-fit:cover;
+    border-radius:100%;
+}
+.profilename-wrap {
+    display:flex;
+    flex-direction:column;
+    gap:.25rem;
+}
+.profilename-wrap li {
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.25rem;
+}
+.profilename b {font-size:1.1em;}
+.profilename span {font-size:1em;}
+.profilestats {
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.75rem;
+}
+.profilestats li {
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.25rem;
+}
+.profilestats li i {font-size:1.15em; color:var(--ColorAccentOne);}
+.profilestats li span {font-family:var(--TitleFont), sans-serif; font-size:.925em; color:var(--ColorTitle);}
+
+.profiletext-wrap {
+    margin:.5rem 0 .5rem 0;
+    display:flex;
+    flex-direction:column;
+    gap:.25rem;
+}
+.profiletext {}
+.profiletext h5 {
+    font-size:1em;
+    font-weight:500;
+    color:var(--ColorTitle);
+    margin:0;
+    padding:0;
+}
+.profiletext p:first-of-type {margin-top:0;}
+.profiletext p:last-of-type {margin-bottom:0;}
+.profiletext i {color:var(--ColorAccentTwo);}
+.profiletext b {font-weight:normal;}
+
+.profilelink a {
+    width:fit-content;
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.15rem;
+}
+.profilelink i {font-size:1.2em;}
+
+/* blogs tab button */
+label[for].blogs {width:fit-content; padding:0;}
+.followedby {
+    position:relative;
+    width:fit-content;
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.35rem;
+}
+.followedby-imgs {display:flex;}
+.followedby img {
+    width:30px;
+    height:30px;
+    object-fit:cover;
+    border-radius:100%;
+    border:1px solid transparent;
+}
+.followedby img:nth-of-type(2), .followedby img:nth-of-type(3) {margin-left:-8px; border:1px solid var(--ColorPosts);}
+.followedby-txt {font-size:.95em; color:var(--ColorTitle);}
+.followedby-txt b {font-weight:600;}
+
+/* blogs tab */
+dialog.blogs {
+    width:calc(100% - 2rem);
+    max-width:500px;
+}
+dialog .popup-inner.blogs {
+    position:relative;
+    padding:0;
+    background:var(--ColorPosts);
+    border-radius:var(--Corners);
+    box-shadow:0px 8px 36px 0px rgba(0,0,0,20%);
+}
+.blogs-title {
+    position:sticky;
+    top:0;
+    font-family:var(--TitleFont), sans-serif;
+    font-size:1.1em;
+    font-weight:bold;
+    color:var(--ColorTitle);
     text-align:center;
-    font-size:calc(var(--font-size) + 4px);
-    font-weight:700;
-    padding:8px;
-    margin-top:0px;
-    float:left;
-    background:var(--accent);
+    width:100%;
+    padding:1rem;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:var(--ColorPosts);
+    border-bottom:1px solid var(--ColorBackground);
 }
-
-.q { background:var(--accent); }
-
-
-/*-- TAGS --*/
-
-.navigation { background:var(--background); }
-
-.t { color:var(--title); }
-
-.tbox {
-    height:380px!important; /* if you don't want them to all be the same height, change this to height:auto; */
-    width:33.1%!important;
-    margin-top:-1px;
-    margin-left:-1px;
-    margin-bottom:-1px;
+.blogs-wrap {
+    width:100%;
+    max-height:100%;
+    overflow-y:auto;
+    padding:1rem;
+    display:flex;
+    flex-direction:column;
+    gap:.75rem;
 }
-
-.tbox:hover .t { 
-    color:var(--links-hover);
-    background:var(--accent);
-}
-
-.tags a { 
-    background:var(--accent);
-    padding-right:5px;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;    
-} 
-
-.tags a:hover { background:var(--background); }
-.tags a:last-of-type { margin-bottom:0px!important; }
-
-
-/*-- BLOGROLL --*/
-
-.blogroll { border:none; }
 
 .blog {
-	background:var(--background);
-    width:calc(33.3% - 12px - 10px);
-    padding-right:10px;
-    white-space:nowrap;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:.5rem;
+}
+.blog a.blog-link {
+    width:fit-content;
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.5rem;
+}
+a.blog-link img {
+    width:2.5rem;
+    height:2.5rem;
+    object-fit:cover;
+    border-radius:100%;
+    transition:all 0.4s ease;
+}
+a.blog-link:hover img {transform:rotate(10deg);}
+a.blog-link li {
+    line-height:1rem;
+    display:flex;
+    flex-direction:column;
+    gap:.2rem;
+}
+a.blog-link li b {transition:all 0.4s ease;}
+a.blog-link:hover li b {color:var(--ColorAccentOne);}
+a.blog-link li span {color:var(--ColorText); transition:all 0.4s ease;}
+a.blog-link:hover li span {color:var(--ColorTitle);}
+
+a.blog-follow {
+    font-size:.925em;
+    font-weight:500;
+    color:var(--ColorTitle);
+    line-height:1rem;
+    padding:.35rem .75rem .35rem .75rem;
+    background:var(--ColorBackground);
+    border-radius:30px;
+}
+a.blog-follow:hover {color:var(--ColorAccentTwo); text-shadow:0 1px var(--ColorPosts); background:var(--ColorOpaqueAccentTwo);}
+
+/* profile nav */
+.profile-nav {
+    width:100%;
+    max-width:700px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:.25rem;
+    padding:0 1rem .5rem 1rem;
+}
+.profile-nav li {width:100%; max-width:calc(100% - 2rem - .25rem); display:flex; justify-content:flex-start; align-items:center; gap:.25rem;}
+.profile-nav a {
+    width:100%;
+    height:2rem;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:0 .5rem 0 .5rem;
+    background:var(--ColorBackground);
+    border-radius:30px;
+}
+.profile-nav a:hover {background:var(--ColorOpaqueAccentTwo);}
+.profile-nav b {font-weight:500; transition:all 0.4s ease-in-out;}
+.profile-nav a:hover b {color:var(--ColorAccentTwo); text-shadow:0 1px var(--ColorOpaquePosts);}
+
+/* updates tab */
+label[for].updates {
+    width:2rem!important;
+    height:2rem;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:var(--ColorBackground);
+    border-radius:100%;
+    cursor:pointer;
+    transition:all 0.4s ease-in-out;
+}
+label[for].updates:hover {background:var(--ColorOpaqueAccentTwo);}
+label[for].updates i {
+    position:relative;
+    font-size:1.3em;
+    color:var(--ColorTitle);
+    transition:all 0.4s ease-in-out;
+}
+label[for].updates i:after {
+    content:'';
+    position:absolute;
+    top:3px;
+    right:3px;
+    width:.375rem;
+    height:.375rem;
+    backdrop-filter:blur(10px);
+    background:var(--ColorAccentTwo);
+    border-radius:100%;
+    box-shadow:0 0 0 1px var(--ColorBackground);
+    transition:all 0.4s ease;
+}
+label[for].updates:hover i:after {box-shadow:0 0 0 1px var(--ColorMoreOpaquePosts);}
+label[for].updates:hover i {
+    color:var(--ColorAccentTwo);
+    text-shadow:0 1px var(--ColorOpaquePosts);
+    -webkit-animation-duration: 1s;
+    animation-duration: 1s;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+    -webkit-animation-timing-function: ease-in-out;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count:1;
+    -webkit-animation-iteration-count:1;
+    animation-name: wiggle;
+    -moz-animation-name: wiggle;
+}
+
+@keyframes wiggle {
+	0% {
+		-webkit-transform: translateX(0px);
+		-ms-transform:     translateX(0px);
+		transform:         translateX(0px)
+	}
+	15% {
+		-webkit-transform: translateX(0px);
+		-ms-transform:     translateX(0px);
+		transform:         translateX(0px)
+	}
+	30% {
+		-webkit-transform: rotate(10deg);
+		-ms-transform:     translateX(10deg);
+		transform:         translateX(10deg)
+	}
+	45% {
+		-webkit-transform: rotate(-10deg);
+		-ms-transform:     rotate(-10deg);
+		transform:         rotate(-10deg)
+	}
+	60% {
+		-webkit-transform: rotate(10deg);
+		-ms-transform:     rotate(10deg);
+		transform:         rotate(10deg)
+	}
+	75% {
+		-webkit-transform: rotate(-10deg);
+		-ms-transform:     rotate(-10deg);
+		transform:         rotate(-10deg)
+	}
+	85% {
+		-webkit-transform: rotate(10deg);
+		-ms-transform:     rotate(10deg);
+		transform:         rotate(10deg)
+	}
+	100% {
+		-webkit-transform: translateX(0px);
+		-ms-transform:     translateX(0px);
+		transform:         translateX(0px)
+	}
+}
+
+dialog.updates {
+    width:calc(100% - 2rem);
+    max-width:350px;
+}
+dialog .popup-inner.updates {
+    display:flex;
+    flex-direction:column;
+    gap:.75rem;
+    padding:1rem;
+    background:var(--ColorPosts);
+    border-radius:var(--Corners);
+    box-shadow:0px 8px 36px 0px rgba(0,0,0,20%);
+}
+.updatestitle {
+    font-family:var(--TitleFont), sans-serif;
+    font-weight:700;
+    font-size:1.05em;
+    text-decoration:underline 2px var(--ColorAccentTwo);
+}
+.popup-inner.updates li {
+    width:100%;
+    line-height:120%;
+    display:flex;
+    justify-content:flex-start;
+    align-items:flex-start;
+    gap:.35rem;
+}
+.popup-inner.updates li i {
+    font-size:1.2em;
+    color:var(--ColorAccentTwo);
+}
+
+/*- CLOSE POPUPS -*/
+label[for="close-popups"]{}
+
+/*--- CAROUSEL ---*/
+#carousel, #navigation {
+    flex:initial;
+    display:block;
+}
+#carousel {
+    position:relative;
+    width:100%;
+    height:445px;
     overflow:hidden;
-    text-overflow:ellipsis;
+}
+.p-wrapper {
+    position:relative;
+    width:100%;
+    height:100%;
+    transition:transform 0s ease-in-out;
 }
 
-.blog:hover { background:var(--accent); }
+#button_a:checked ~ #carousel .p-wrapper {
+    -webkit-transform: translateY(0);
+    transform: translateY(0); 
+}
 
+#button_b:checked ~ #carousel .p-wrapper {
+    -webkit-transform: translateY(-100%);
+    transform: translateY(-100%); 
+}
 
-/*-- credit - DO NOT TOUCH --*/
+#button_c:checked ~ #carousel .p-wrapper {
+    -webkit-transform: translateY(-200%);
+    transform: translateY(-200%); 
+}
 
-.credit a {
-    font-size:10px;
-    bottom:15px;
-    right:20px;
-    position:fixed;
+#button_d:checked ~ #carousel .p-wrapper {
+    -webkit-transform: translateY(-300%);
+    transform: translateY(-300%); 
+}
+
+#button_e:checked ~ #carousel .p-wrapper {
+    -webkit-transform: translateY(-400%);
+    transform: translateY(-400%); 
+}
+
+/*- carousel nav -*/
+#navigation {
+    position:relative;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-bottom:1px solid var(--ColorBackground);
+}
+
+[class^="label_"] {
+    position:relative;
+    display:block;
+    margin:0;
+    width:25%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:.5rem 1rem .5rem 1rem;
+    cursor:pointer;
+    transition:all 0.4s ease;
+}
+[class^="label_"]:after {
+    content:'';
+    position:absolute;
+    bottom:0;
+    width:30%;
+    height:2px;
+    display:none;
+    background:var(--ColorAccentOne);
+}
+
+[class^="label_"] i {
+    font-size:1.3em;
+    color:var(--ColorTitle);
+    transition:all 0.4s ease;
+}
+[class^="label_"]:hover i {color:var(--ColorAccentOne);}
+
+#button_a:checked ~ #navigation .label_a:after,
+#button_b:checked ~ #navigation .label_b:after,
+#button_c:checked ~ #navigation .label_c:after,
+#button_d:checked ~ #navigation .label_d:after,
+#button_e:checked ~ #navigation .label_e:after {
+    display:block;
+     cursor:default;
+}
+#button_a:checked ~ #navigation .label_a i,
+#button_b:checked ~ #navigation .label_b i,
+#button_c:checked ~ #navigation .label_c i,
+#button_d:checked ~ #navigation .label_d i,
+#button_e:checked ~ #navigation .label_e i {
+    color:var(--ColorAccentOne);
+}
+
+/* CAROUSEL PANELS */
+[class^="panel_"] {
+    position:relative;
+    width:inherit;
+    height:inherit;
+    overflow:auto;
+    padding:0;
+}
+
+/*-- ABOUT TEXT / PANEL A --*/
+.panel_a {width:100%;}
+.about-text {
+    width:100%;
+    overflow-y:auto;
+    padding:1rem;
+}
+.about-text img {float:left; max-width:150px; margin-right:.75em;}
+.about-text img.right {float:right; margin-left:.75em; margin-right:0;}
+
+/*--- EDIT HERE: TRANSPARENT IMAGES ---*/
+.about-text img.shape {
+    shape-outside: url(//64.media.tumblr.com/8128e34d8ef3bad7889f86a022d7037d/8916492b683a9501-38/s1280x1920/ee1e6e11ea36d2948cb89a2ff83086a45956a8e5.pnj);
+    /* replace the url above with your image url */
+    shape-margin:.75em;
+}
+
+.about-text p:last-of-type {margin-bottom:0;}
+.about-text blockquote {margin-top:.5rem; margin-bottom:.5rem;}
+.about-text li {margin-bottom:0; margin-left:1.75rem;}
+.about-text i {color:var(--ColorAccentTwo);}
+.about-text strike {text-decoration:line-through var(--ColorLessOpaqueAccentOne);}
+.about-text u {text-decoration:underline 1.5px var(--ColorLessOpaqueAccentOne);}
+.about-text h1, .about-text h2, .about-text h3, {
+    font-family:var(--TitleFont), sans-serif;
+    font-weight:900;
+    color:var(--ColorTitle);
+    text-decoration:underline 2px var(--ColorAccentTwo);
+}
+.about-text h1 {font-size:1.3em;}
+.about-text h2 {font-size:1.2em;}
+.about-text h3 {font-size:1.1em; margin-bottom:.5rem;}
+.about-text h1:first-of-type {padding-top:0; margin-top:0;}
+
+.about-text h4 {
+    font-family:var(--TitleFont), sans-serif;
+    font-weight:900;
+    color:var(--ColorTitle);
+    margin-bottom:.5rem;
+}
+
+/*-- INFO / PANEL B --*/
+.panel_b {width:100%;}
+.infowrap {width:100%; padding:1rem; display:flex; flex-direction:column; gap:1rem;}
+.infotitle {width:100%;}
+.infotitle b {
+    font-family:var(--TitleFont), sans-serif;
+    font-size:1.05em;
+    font-weight:900;
+    color:var(--ColorTitle);
+    text-decoration:underline 2px var(--ColorAccentTwo);
+}
+.interests {
+    width:100%;
+    display:flex;
+    flex-wrap:wrap;
+    gap:.5rem;
+}
+.interest {
+    min-width:calc(50% - .25rem);
+    display:flex;
+    flex-direction:column;
+}
+.interest li {
+    width:100%;
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.25rem;
+}
+.interest li i {font-size:1.1em; color:var(--ColorAccentOne);}
+
+.projects {
+    width:100%;
+    display:flex;
+    flex-wrap:wrap;
+    gap:1rem;
+}
+.project {
+    width:calc(50% - .5rem);
+    display:flex;
+    flex-direction:column;
+    gap:.25rem;
+}
+.projectline {
+    width:100%;
+    height:10px;
+    overflow:hidden;
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    background:var(--ColorBackground);
+    border-radius:30px;
+    border:1px solid var(--ColorBorders);
+}
+.projectprogress {
+    height:100%;
+    background:linear-gradient(to right, var(--ColorLessOpaqueAccentOne), var(--ColorLessOpaqueAccentTwo));
+}
+.project li {
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:.5rem;
+}
+.project li span {font-size:.95em;}
+
+/*--- EXPLORE / PANEL C ---*/
+.panel_c {
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:center;
+}
+.searchbar {
+    width:calc(100% - 2rem);
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.35rem;
+    margin:1rem;
+    padding:.75rem;
+    background:var(--ColorPosts);
+    border-radius:30px;
+}
+.searchbar i {
+    font-size:1.2em;
+    color:var(--ColorTitle);
+}
+.search {width:100%;}
+.search .query {
+    border:0;
+    outline:0;
+    width:100%;
+    font-family:var(--BodyFont), sans-serif;
+    font-size:1.05em;
+    color:var(--ColorTitle);
+    letter-spacing:.05em;
+    line-height:120%;
+    background:transparent;
+}
+::-webkit-input-placeholder {color: inherit; opacity:.9;}
+:-moz-placeholder {color: inherit; opacity:.9;}
+::-moz-placeholder {color: inherit; opacity:.9;}
+:-ms-input-placeholder {color: inherit; opacity:.9;}
+ 
+input:focus::-webkit-input-placeholder {color:inherit; opacity:.5;}
+input:focus:-moz-placeholder {color:inherit; opacity:.5;}
+input:focus::-moz-placeholder {color:inherit; opacity:.5;}
+input:focus:-ms-input-placeholder {color:inherit; opacity:.5;}
+
+.searchlinks {
+    width:100%;
+    overflow-y:auto;
+    padding:.25rem .5rem 1rem .5rem;
+    display:flex;
+    flex-wrap:wrap;
+    gap:0 .5rem;
+}
+.searchlinks h5 {
+    font-family:var(--TitleFont), sans-serif;
+    font-size:1.05em;
+    font-weight:900;
+    color:var(--ColorTitle);
+    text-decoration:underline 2px var(--ColorAccentTwo);
+    width:100%;
+    margin:0;
+    padding:1rem .5rem .25rem .5rem;
+}
+.searchlinks h5:first-of-type {padding-top:0;}
+
+a.bloglink, a.searchlink {
+    min-width:calc(50% - .25rem);
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.65rem;
+    padding:.5rem;
+}
+a.bloglink:hover, a.searchlink:hover {background:var(--ColorOpaquePosts);}
+a.bloglink img {
+    width:38px;
+    height:38px;
+    object-fit:cover;
+    border-radius:100%;
+}
+a.bloglink .searchname {display:flex; flex-direction:column;}
+a.bloglink b {}
+a.bloglink li {
+    line-height:1em;
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.25rem;
+}
+a.bloglink span {font-size:.95em; color:var(--ColorText);}
+a.bloglink i {font-size:.5em; color:var(--ColorText);}
+
+a.searchlink .searchicon {
+    width:38px;
+    height:38px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:var(--ColorLessOpaqueBackground);
+    border-radius:100%;
+}
+a.searchlink .searchicon i {
+    font-size:1.2em;
+    color:var(--ColorTitle);
+}
+a.searchlink .searchname span {color:var(--ColorTitle);}
+
+/*-- MESSAGES / PANEL D --*/
+.panel_d {
+    width:100%;
+    display:flex;
+}
+
+/* message left */
+.message-left {
+    width:40%;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+}
+
+.messagetitle {
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:1rem;
+    padding:.75rem .75rem .5rem .75rem;
+    cursor:default;
+}
+.messagetitle b {
+    font-family:var(--TitleFont), sans-serif;
+    font-size:1.1em;
+}
+.messagetitle i {
+    font-size:1.3em;
+    color:var(--ColorTitle);
+}
+
+.messagers {
+    width:100%;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+}
+.messager {
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+    padding:.75rem;
+    cursor:default;
+}
+.messager.selected {background:var(--ColorBackground);}
+.messager img {
+    width:55px;
+    height:55px;
+    object-fit:cover;
+    border-radius:100%;
+}
+.messagerimgwrap {
+    position:relative;
+    width:55px;
+    height:55px;
+}
+.messagerimgwrap img {
+    width:35px;
+    height:35px;
+    object-fit:cover;
+    border-radius:100%;
+}
+.messagerimgwrap img:first-of-type {
+    position:absolute;
+    top:0;
+    left:0;
+}
+.messagerimgwrap img:last-of-type {
+    position:absolute;
+    bottom:0;
+    right:0;
+}
+
+.messagername {
+    width:calc(100% - 45px - .5rem);
+    display:flex;
+    flex-direction:column;
+}
+.messagername b {font-weight:700;}
+.messagername span {font-size:.85em;}
+.messagername span:first-of-type {
+    width:100%;
+    line-height:1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+}
+
+/* message right */
+.message-right {
+    width:60%;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    border-left:1px solid var(--ColorBackground);
+}
+.message-top {
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:1rem;
+    padding:.75rem;
+    background:var(--ColorMoreOpaquePosts);
+    border-bottom:1px solid var(--ColorBackground);
+}
+.message-topname {
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+}
+.message-topname img {
+    width:50px;
+    height:50px;
+    object-fit:cover;
+    border-radius:100%;
+}
+.message-topname li {
+    display:flex;
+    flex-direction:column;
+}
+.message-topname li b {font-family:var(--TitleFont), sans-serif;}
+.message-topname li span {font-size:.9em;}
+.message-topicons {
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:.5rem;
+}
+.message-topicons i {
+    font-size:1.3em;
+    color:var(--ColorTitle);
+}
+
+.messages {
+    width:100%;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+    padding:1rem;
+}
+.messagedate {
+    width:100%;
+}
+.messagedate b {
+    font-size:.85em;
+    font-weight:normal;
+    color:var(--ColorText);
     text-transform:uppercase;
+    text-align:center;
+    display:block;
 }
+.messagedate span {font-size:.85em; text-align:center; display:block;}
+
+.messagewrap {
+    width:100%;
+    display:flex;
+    align-items:flex-end;
+    gap:.5rem;
+}
+.messagewrap img.msgicon {
+    width:32px;
+    height:32px;
+    object-fit:cover;
+    border-radius:100%;
+}
+.messagetext {
+    max-width:calc(100% - 32px - .5rem);
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+.messagetext li {
+    list-style-type:none;
+    width:fit-content;
+    padding:.35rem .65rem .35rem .65rem;
+}
+.messagewrap.left .messagetext li {background:var(--ColorPosts); border-radius:3px 20px 20px 3px;}
+.messagewrap.left .messagetext li:first-of-type {border-radius:20px 20px 20px 3px;}
+.messagewrap.left .messagetext li:last-of-type {border-radius:3px 20px 20px 20px;}
+
+.messagewrap.right {justify-content:flex-end;}
+.messagewrap.right .messagetext {align-items:flex-end;}
+.messagewrap.right .messagetext li {color:var(--ColorPosts); background:var(--ColorAccentOne); border-radius:20px 3px 3px 20px;}
+.messagewrap.right .messagetext li:first-of-type {border-radius:20px 20px 3px 20px;}
+.messagewrap.right .messagetext li:last-of-type {border-radius:20px 3px 20px 20px;}
+
+.messagewrap.left .messagetext li:only-of-type, .messagewrap.right .messagetext li:only-of-type {border-radius:20px;}
+
+.message-low {
+    width:100%;
+    padding:.75rem;
+    background:var(--ColorMoreOpaquePosts);
+}
+.message-low a {
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:1rem;
+    padding:.5rem .65rem .5rem .65rem;
+    background:transparent;
+    border-radius:30px;
+    border:1px solid var(--ColorBorders);
+}
+.message-low a:hover {background:var(--ColorBackground); border:1px solid var(--ColorBackground);}
+.message-low a li {
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.5rem;
+}
+.message-low a i {
+    font-size:1.3em;
+    color:var(--ColorTitle);
+}
+.message-low a span {color:var(--ColorText);}
+
+/*-- TIMELINE / PANEL E --*/
+.panel_e {width:100%;}
+.timeline {
+    width:100%;
+    display:flex;
+    gap:1rem;
+    padding:1rem;
+}
+
+.timedates {
+    display:flex;
+    flex-direction:column;
+    gap:4.5rem;
+}
+.timedate {
+    width:100px;
+    text-align:center;
+    padding:.25rem .5rem .25rem .5rem;
+    background:linear-gradient(to right, var(--ColorAccentOne), var(--ColorAccentTwo));
+    border-radius:30px;
+}
+.timedate b {
+    font-size:.85em;
+    color:var(--ColorPosts);
+    text-transform:uppercase;
+    text-align:center;
+    white-space:nowrap;
+}
+
+.timedots {
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5.4rem;
+}
+.timedotwrap {
+    position:relative;
+    padding-top:.5rem;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5.4rem;
+}
+.timedot {
+    width:15px;
+    height:15px;
+    background:linear-gradient(to top right, var(--ColorAccentOne), var(--ColorAccentTwo));
+    border-radius:100%;
+    border:2px solid var(--ColorBorders);
+}
+.time-line {
+    position:absolute;
+    top:.5rem;
+    width:2px;
+    height:calc(100% - .5rem);
+    background:var(--ColorBorders);
+    z-index:-1;
+}
+
+.timewrap {
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+}
+.time {
+    display:flex;
+    flex-direction:column;
+    gap:.25rem;
+}
+.timetitle {
+    padding-top:.25rem;
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:.5rem;
+}
+.timetitle b {
+    font-family:var(--TitleFont), sans-serif;
+    font-size:1em;
+    text-decoration:underline 2px var(--ColorAccentTwo);
+}
+.timetitle span {font-size:.8em; text-transform:uppercase;}
+.timetext {
+    padding:.5rem;
+    line-height:1.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+    background:var(--ColorPosts);
+    border-radius:var(--Corners);
+}
+
+/*---- RESPONSIVENESS ---*/
+@media only screen and (max-width: 600px) {
+.tmblr-iframe-compact .tmblr-iframe--unified-controls, a#controlsbutton {display:none;}
+
+.carousel-header {padding:.5rem;}
+#containerwrap {width:100%; max-width:100vw; height:100%; max-height:100vh; margin:0; padding:0;}
+#container {margin:0; padding:0; border-radius:0; border:none;}
+
+.profilewrap {max-width:100%;}
+.profileimg {display:none;}
+.profilename {gap:.5rem;}
+.profilename img {display:flex;}
+
+.project {min-width:100%;}
+
+.message-left {width:calc(55px + 1.5rem);}
+.messagetitle, .messagername {display:none;}
+.message {padding:.5rem;}
+
+/* message right */
+.message-right {width:calc(100% - 55px - 1.5rem);}
+}
+
+@media only screen and (max-width: 500px) {
+.interest {min-width:100%;}
+}
+
+{CustomCSS}
 
 </style>
 </head>
 
-
-
+<!----- HTML ----->
 <body>
 
+<!---- CLOSE ALL POPUPS ---->
+<label for="close-popups">
+  <input id="close-popups" type="radio" name="p">
+</label>
 
-<content>
+<!--- POPUPS --->
+
+<!-- blogs tab --->
+<dialog class="blogs"><input id="blogs" type="radio" name="p">
+  <div class="popup-inner blogs">
+    <div class="blogs-title">blogs</div>
+    <div class="blogs-wrap">
+<!--====================== EDIT HERE: BLOGS POPUP ==========================
+
+FORMAT:
     
-<div id="sidebar">
-    <h1>explore</h1><!-- page name -->
-    <img src="{PortraitURL-128}"/>
-<!-- if you want to change the names of the tabs, change the word right before </button> -->
-<div class="tab">
-<button class="tablinks" onclick="openContent(event, 'about')" id="defaultOpen">about</button>
-<button class="tablinks" onclick="openContent(event, 'faq')">faq</button>
-<button class="tablinks" onclick="openContent(event, 'tags')">tags</button>
-<button class="tablinks" onclick="openContent(event, 'blogroll')">blogroll</button>
+        <div class="blog">
+            <a class="blog-link" href="//BLOGNAME.tumblr.com"><img src="//api.tumblr.com/v2/blog/BLOGNAME.tumblr.com/avatar">
+            <li><b>BLOGNAME</b><span>BLOG SUBTITLE</span></li></a>
+            <a target="_blank" class="blog-follow" href="//tumblr.com/follow/BLOGNAME">follow</a>
+        </div>
+
+- CAPITALIZED text is what you change
+- add as many as you like, this popup will scroll
+
+========================= ALL BLOGS BELOW THIS LINE =====================-->
+    
+        <div class="blog">
+            <a class="blog-link" href="//phantomcodes.tumblr.com"><img src="//api.tumblr.com/v2/blog/phantomcodes.tumblr.com/avatar">
+            <li><b>phantomcodes</b><span>coding blog</span></li></a>
+            <a target="_blank" class="blog-follow" href="//tumblr.com/follow/phantomcodes">follow</a>
+        </div>
+        
+<!--==================== ALL BLOGS ABOVE THIS LINE ======================-->
+    </div><!-- // .blogs-wrap -->
+  </div><!-- // .popup-inner -->
+</dialog>
+
+<!--- updates tab --->
+<dialog class="updates"><input id="upda" type="radio" name="p">
+ <div class="popup-inner updates">
+    <div class="updatestitle"><b>updates</b></div>
+<!--====================== EDIT HERE: UPDATES TAB ==========================
+
+FORMAT:
+
+    <li><i class="ti ti-ICON-NAME"></i><span>UPDATE TEXT</span></li>
+
+- CAPITALIZED text is what you change
+- add as many as you like, this popup will scroll
+
+======================== ALL UPDATES BELOW THIS LINE ====================-->
+    <li><i class="ti ti-bell"></i><span>this is an update</span></li>
+    <li><i class="ti ti-bell"></i><span>this is an <b>update</b> with <a href="/">a link</a></span></li>
+    
+<!--==================== ALL UPDATES ABOVE THIS LINE ====================-->
+ </div></div>
+</dialog>
+
+<main> <!-- main container -->
+
+<!--- CONTAINER --->
+<div id="containerwrap"><div id="container">
+    <div class="carousel-header"><!-- carousel header -->
+        <a class="profiletitle" href="/"><img src="{PortraitURL-128}"><b>{Name}</b><i class="ph-fill ph-seal-check"></i></a>
+        <div class="profileicons">
+        <!-- CREDIT: DO NOT TOUCH -->
+        <a id="credit" title="page by sage" href="//phantomcodes.tumblr.com"><i class="ti ti-ghost-2"></i></a>
+        <!-- day/night -->
+        <button id="theme-toggle" aria-label="toggle dark or light mode" type="button">
+            <span class="light-on" title="turn off the lights"><i class="ti ti-moon"></i></span>
+            <span class="light-off" title="turn on the lights"><i class="ti ti-sun-high"></i></span>
+        </button>
+        <!-- tumblr controls -->
+        <a title="toggle controls" id="controlsbutton"><i class="ti ti-settings"></i></a>
+        </div>
+    </div><!-- // .carousel-header -->
+    <div class="carousel-top">
+        <div class="profile-info">
+<!--====================== EDIT HERE: PROFILE INFO =========================
+
+PROFILEIMG
+- replace the image url with your own
+- replace both the profileimg image url and the image url under profilename
+
+PROFILENAME
+- replace with your name/pronouns
+
+PROFILESTATS FORMAT:
+
+    <li><i class="ti ti-ICON-NAME"></i><span>STAT TEXT</span></li>
+                    
+- CAPITALIZED text is what you change
+- there are only three of these but you could add more if you want, but i don't recommend having more than 4 depending on how long they are
+
+PROFILETEXT-WRAP
+- use <h5></h5> for the title
+- i recommend keeping the text to just one line
+- replace the profilelink url & name, make sure the link stays within "" and the link name stays within <span></span>
+
+=========================================================================-->
+            <div class="profileimg"><img src="//imgur.com/skvES3z.png"></div>
+            <div class="profilewrap">
+                <div class="profilename">
+                    <img src="//imgur.com/skvES3z.png">
+                    <div class="profilename-wrap">
+                        <li><b>name</b><span>pronouns</span></li>
+                        <div class="profilestats">
+                            <li><i class="ti ti-cake"></i><span>stat</span></li>
+                            <li><i class="ti ti-flower"></i><span>stat</span></li>
+                            <li><i class="ti ti-map-pin"></i><span>stat</span></li>
+                        </div><!-- // .profilestats -->
+                    </div><!-- // .profilename-wrap -->
+                </div><!-- // .profilename -->
+                <div class="profiletext-wrap">
+                    <div class="profiletext">
+                    <h5>title</h5>
+                    some text can go here, i recommend keeping this <b>short</b> <i class="ti ti-sparkles"></i>
+                    </div>
+                    <div class="profilelink"><a target="_blank" href="/nylahguide"><i class="ti ti-link"></i><span>phantomcodes.tumblr.com/nylahguide</span></a></div>
+                </div>
+                <label for="blogs" class="blogs" title="show blogs">
+                <div class="followedby">
+                    <div class="followedby-imgs">
+<!--================== EDIT HERE: FOLLOWED BY IMAGES =======================
+
+FOLLOWEDBY-IMGS FORMAT:
+
+    <img src="//api.tumblr.com/v2/blog/BLOGNAME.tumblr.com/avatar">
+    
+- this is only designed to have three images
+- CAPITALIZED text is what you change
+
+FOLLOWEDBY-TXT
+- replace the blog names to match the ones used in the images
+- make sure the blog names are wrapped in <b></b>
+
+======================= ALL IMAGES BELOW THIS LINE ======================-->
+
+                        <img src="//api.tumblr.com/v2/blog/phantomcodes.tumblr.com/avatar">
+                        <img src="//api.tumblr.com/v2/blog/blogname.tumblr.com/avatar">
+                        <img src="//api.tumblr.com/v2/blog/blogname.tumblr.com/avatar">
+                        
+<!--==================== ALL IMAGES ABOVE THIS LINE =====================-->
+                    </div>
+                    <div class="followedby-txt">
+<!--=========== EDIT HERE: FOLLOWED BY TEXT BELOW THIS LINE =============-->
+
+                    followed by <b>phantomcodes</b>, <b>blogname</b> + more
+                    
+<!--================= FOLLOWED BY TEXT ABOVE THIS LINE ==================-->
+                    </div><!-- // .followedby-txt -->
+                </div></label><!-- // .followedby / blogs label -->
+            </div><!-- // .profilewrap -->
+        </div><!-- // .profile-info -->
+        <div class="profile-nav"><!-- profile nav -->
+            <li><a target="_blank" href="//tumblr.com/follow/{Name}"><b>follow</b></a>
+            <a target="_blank" href="/ask"><b>ask</b></a></li>
+            <label for="upda" class="updates" title="updates"><i class="ti ti-bell"></i></label>
+        </div><!-- // .profile-nav -->
+    </div><!-- // .carousel-top -->
+
+<!--- CAROUSEL --->
+<input hidden type="radio" name="carousel-control" id="button_a" checked/>
+    <input hidden type="radio" name="carousel-control" id="button_b"/>
+    <input hidden type="radio" name="carousel-control" id="button_c"/>
+    <input hidden type="radio" name="carousel-control" id="button_d"/>
+    
+<div id="navigation"><!-- CAROUSEL NAV -->
+        <label for="button_a" class="label_a" title="about"><i class="ti ti-layout-grid"></i></label>
+        <label for="button_b" class="label_b" title="info"><i class="ti ti-user-square"></i></label>
+        <label for="button_c" class="label_c" title="explore"><i class="ti ti-search"></i></label>
+        <label for="button_d" class="label_d" title="faq"><i class="ti ti-send"></i></label>
+</div><!-- // #navigation -->
+    
+<div id="carousel"><!--- CAROUSEL PANELS --->
+<div class="p-wrapper">
+        
+<section class="panel_a"><!-- about text / panel a -->
+<div class="about-text">
+<!--======== EDIT HERE: ABOUT TEXT / ALL TEXT BELOW THIS LINE ===========-->
+    
+    <h1>biggest header</h1>
+    <img src="//i.imgur.com/89lwXDo.png">
+    Lorem ipsum dolor sit amet, <b>consectetur adipiscing elit</b>. Suspendisse vel justo vitae odio varius pulvinar. Nulla at eros in leo <a href="/">porttitor efficitur</a>. Maecenas congue commodo dui vel placerat. Ut finibus condimentum eleifend. <i>Ut pretium pulvinar erat a congue</i>. Nam hendrerit a est vel <b><a href="/">rhoncus</a></b>.
+    <p>Suspendisse nulla sapien, mollis a tincidunt ut, condimentum et tortor. Aliquam hendrerit condimentum dapibus. Sed faucibus sapien diam, ultricies sagittis neque scelerisque at. Curabitur ut eros quis libero auctor gravida sed a nunc. Aenean feugiat ultricies ante quis vestibulum. Morbi in elit quis arcu egestas mollis vitae sit amet eros. Integer laoreet tristique gravida. Maecenas nec ultrices tortor.</p>
+    
+    <h2>big header</h2>
+    Sed sit amet vestibulum eros. Donec ac est eget ante mattis pulvinar sed vitae dui. Etiam mi eros, vulputate ut massa ut, suscipit dignissim eros.
+    <li>Phasellus velit mauris</li>
+    <li>pretium vitae nibh non</li>
+    <li>fringilla pretium massa</li>
+    
+    <h3>small header</h3>
+    Quisque sit amet blandit enim. Cras tempus felis ac nibh maximus sollicitudin. Suspendisse vestibulum tortor nec pharetra tempor. Donec luctus porta nunc, ut congue enim varius quis.
+    
+    <h4>smallest header</h4>
+    Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae;
+    <blockquote>Fusce fermentum at massa a maximus.</blockquote>
+    Sed egestas a nisi et malesuada. Morbi convallis a quam quis dictum. Suspendisse aliquet dolor neque, at pellentesque est ultrices sed. Proin convallis ornare nisl sed molestie. Quisque sed urna nec neque maximus finibus quis ut arcu. Aliquam interdum rhoncus sollicitudin.
+    
+<!--===================== ALL TEXT ABOVE THIS LINE ======================-->
 </div>
-    <div class="links">
-    <!-- this is where your sidebar links are. feel free to add more. -->
-        <a href="/">home</a>
-        <a href="/ask">inbox</a>
-        <a href="/">creations</a>
-        <!-- do not remove this one!!! -->
-        <a href="http://enchantedthemes.tumblr.com">credit</a>
+</section>
+    
+<section class="panel_b"><!-- info / panel b -->
+<div class="infowrap">
+<!--====================== EDIT HERE: INTERESTS ==========================
+
+INTERESTS FORMAT:
+
+<div class="interests"><div class="infotitle"><b>INTEREST TITLE</b></div>
+
+    <div class="interest">
+        <li><i class="ti ti-ICON-NAME"></i><b>INTEREST SUBTITLE</b></li>
+        <span>INTEREST TEXT</span>
+    </div>
+    
+</div>
+
+- CAPITALIZED text is what you change
+- add as many interest sections as you like, the panel will scroll
+- add as many interests to each section as you like
+
+====================== ALL INTERESTS BELOW THIS LINE ====================-->
+
+<div class="interests"><div class="infotitle"><b>likes</b></div>
+
+    <div class="interest">
+        <li><i class="ti ti-heart"></i><b>fav name</b></li>
+        <span>fav subtitle</span>
+    </div>
+    
+</div><!-- // .interests -->
+
+<div class="interests"><div class="infotitle"><b>dislikes</b></div>
+
+    <div class="interest">
+        <li><i class="ti ti-thumb-down"></i><b>dislike name</b></li>
+        <span>dislike subtitle</span>
+    </div>
+    
+</div><!-- // .interests -->
+
+<!--================== ALL INTERESTS ABOVE THIS LINE ====================-->
+    
+<div class="projects"><div class="infotitle"><b>projects</b></div>
+<!--====================== EDIT HERE: PROJECTS =============================
+
+PROJECTS FORMAT:
+
+    <div class="project">
+        <div class="projectline"><div style="width:PERCENT%" class="projectprogress"></div></div>
+        <li><b>PROJECT NAME</b><span>PERCENT%</span></li>
+    </div>
+
+- CAPITALIZED text is what you change
+- add as many projects as you like
+
+======================= ALL PROJECTS BELOW THIS LINE ====================-->
+    
+    <div class="project">
+        <div class="projectline"><div style="width:25%" class="projectprogress"></div></div>
+        <li><b>project name</b><span>25%</span></li>
+    </div>
+    
+    <div class="project">
+        <div class="projectline"><div style="width:75%" class="projectprogress"></div></div>
+        <li><b>project name</b><span>75%</span></li>
+    </div>
+
+<!--=================== ALL PROJECTS ABOVE THIS LINE ====================-->
+</div>
+
+</div><!-- // .infowrap -->
+</section>
+            
+<section class="panel_c"><!-- explore / panel c -->
+    <div class="searchbar"><!-- search bar -->
+        <i class="ti ti-search"></i>
+        <form class="search" action="javascript:return false">
+            <input type="text" class="query" placeholder="search...">
+        </form>
+    </div>
+    <div class="searchlinks">
+<!--======================== EDIT HERE: SEARCH =============================
+
+- use <h5></h5> for headers to start a new section!
+        
+LINKS FORMAT:
+        
+        <a class="searchlink" target="_blank" href="/LINKURL"><div class="searchicon"><i class="ti ti-ICON-NAME"></i></div>
+            <div class="searchname"><span>LINK TEXT</span></div>
+        </a>
+
+BLOGS FORMAT:
+
+        <a class="bloglink" target="_blank" href="//BLOGNAME.tumblr.com"><img src="//api.tumblr.com/v2/blog/BLOGNAME.tumblr.com/avatar">
+        <div class="searchname"><b>BLOGNAME</b>
+        <li><span>BLOGNAME</span><i class="ti ti-point-filled"></i><span>SUBTITLE</span></li></div></a>
+        
+- CAPITALIZED text is what you change
+- add as many links as you like, this section will scroll
+
+======================== ALL LINKS BELOW THIS LINE ======================-->
+        <h5>links</h5><!-- link section -->
+        <a class="searchlink" target="_blank" href="/"><div class="searchicon"><i class="ti ti-search"></i></div>
+            <div class="searchname"><span>search link</span></div>
+        </a>
+        
+        <a class="searchlink" target="_blank" href="/"><div class="searchicon"><i class="ti ti-search"></i></div>
+            <div class="searchname"><span>search link</span></div>
+        </a>
+        
+        <h5>tags</h5><!-- link section -->
+        <a class="searchlink" target="_blank" href="/tagged/tag"><div class="searchicon"><i class="ti ti-hash"></i></div>
+            <div class="searchname"><span>search tag</span></div>
+        </a>
+        
+        <a class="searchlink" target="_blank" href="/tagged/tag"><div class="searchicon"><i class="ti ti-hash"></i></div>
+            <div class="searchname"><span>search tag</span></div>
+        </a>
+        
+        <h5>blogs</h5><!-- link section -->
+        <a class="bloglink" target="_blank" href="//phantomcodes.tumblr.com"><img src="//api.tumblr.com/v2/blog/phantomcodes.tumblr.com/avatar">
+        <div class="searchname"><b>phantomcodes</b>
+        <li><span>phantomcodes</span><i class="ti ti-point-filled"></i><span>themes & resources</span></li></div></a>
+        
+        <a class="bloglink" target="_blank" href="//phantomcodes.tumblr.com"><img src="//api.tumblr.com/v2/blog/phantomcodes.tumblr.com/avatar">
+        <div class="searchname"><b>phantomcodes</b>
+        <li><span>phantomcodes</span><i class="ti ti-point-filled"></i><span>themes & resources</span></li></div></a>
+        
+<!--==================== ALL LINKS ABOVE THIS LINE ======================-->
+    </div>
+</section>
+    
+<section class="panel_d"><!-- messages / panel d -->
+
+<div class="message-left">
+    <div class="messagetitle"><b>messages</b><i class="ti ti-edit"></i></div>
+    <div class="messagers">
+<!--=================== EDIT HERE: MESSAGE PREVIEWS ========================
+
+SINGLE MESSAGE PREVIEW FORMAT:
+
+    <div class="messager">
+        <img src="IMGURL">
+        <div class="messagername"><b>MESSAGER NAME</b>
+        <span>MESSAGE TEXT</span></div>
+    </div>
+    
+DOUBLE MESSAGE PREVIEW FORMAT:
+    
+    <div class="messager">
+        <div class="messagerimgwrap"><img src="FIRSTIMGURL"><img src="SECONDIMGURL"></div>
+        <div class="messagername"><b>GROUP NAME</b>
+        <span>MESSAGE TEXT</span></div>
+    </div>
+    
+SELECTED MESSAGE PREVIEW FORMAT:
+
+    <div class="messager selected">
+        <img src="IMGURL">
+        <div class="messagername"><b>MESSAGER NAME</b>
+        <span>MESSAGE TEXT</span></div>
+    </div>
+    
+- add 'selected' after the messager class
+- CAPITALIZED text is what you change
+
+=================== ALL MESSAGE PREVIEWS BELOW THIS LINE ================-->
+    <div class="messager">
+        <img src="//i.imgur.com/SGIkVVX.png">
+        <div class="messagername"><b>name</b>
+        <span>some text can go here. you can have up to two lines before it cuts off</span></div>
+    </div><!-- // .messager -->
+    
+    <div class="messager selected">
+        <img src="//i.imgur.com/muOVtU2.png">
+        <div class="messagername"><b>name</b>
+        <span>you: second answer text</span></div>
+    </div><!-- // .messager -->
+    
+    <div class="messager">
+        <div class="messagerimgwrap"><img src="//i.imgur.com/Vk0kWJu.png"><img src="//i.imgur.com/YJAF2dQ.png"></div>
+        <div class="messagername"><b>group name</b>
+        <span>phantomcodes liked a message</span></div>
+    </div><!-- // .messager -->
+    
+    <div class="messager">
+        <img src="//i.imgur.com/83EF0Zb.png">
+        <div class="messagername"><b>name</b>
+        <span>you: this message previews section will scroll if it gets too long</span></div>
+    </div><!-- // .messager -->
+    
+<!--============== ALL MESSAGE PREVIEWS ABOVE THIS LINE =================-->
+    </div><!-- // .messagers -->
+</div><!-- // .message-left -->
+
+<div class="message-right">
+    <div class="message-top">
+        <div class="message-topname">
+            <img src="//i.imgur.com/muOVtU2.png">
+            <li><b>name</b><span>frequently asked</span></li>
+        </div>
+        <div class="message-topicons"><i class="ti ti-phone"></i><i class="ti ti-video"></i><i class="ti ti-info-circle"></i></div>
+    </div>
+    <div class="messages">
+<!--====================== EDIT HERE: MESSAGES =============================
+
+MESSAGE DATE FORMAT:
+
+        <div class="messagedate"><b>DATE TEXT</b></div>
+        
+- these can also be used as subtitles, etc. they are optional!
+- if you want lowercase text use <span></span> instead of <b></b>
+        
+MESSAGES FORMAT:
+        
+        <div class="messagewrap left">
+            <img class="msgicon" src="IMAGEURL">
+            <div class="messagetext">
+                <li>QUESTION TEXT</li>
+            </div>
+        </div>
+        <div class="messagewrap right">
+            <div class="messagetext">
+                <li>ANSWER TEXT</li>
+            </div>
+        </div>
+
+- CAPITALIZED text is what you change
+- wrap each individual message in <li></li>, you can add as many as you like
+- add as many messages as you like, this section will scroll
+
+=================== ALL MESSAGE PREVIEWS BELOW THIS LINE ================-->
+        
+        <div class="messagedate"><b>april 6th, 2026, 2:15am</b></div>
+        
+        <div class="messagewrap left">
+            <img class="msgicon" src="//64.media.tumblr.com/0a049264fba0072a818f733a6c533578/tumblr_mqvlz4t5FK1qcnibxo1_540.pnj">
+            <div class="messagetext">
+                <li>is this a question?</li>
+            </div>
+        </div><!-- // .messagewrap.left -->
+        <div class="messagewrap right">
+            <div class="messagetext">
+                <li>yes and this is an answer</li>
+            </div>
+        </div><!-- // .messagewrap.right -->
+        
+        <div class="messagedate"><span>use span for lowercase text</span></div>
+        
+        <div class="messagewrap left">
+            <img class="msgicon" src="//64.media.tumblr.com/0a049264fba0072a818f733a6c533578/tumblr_mqvlz4t5FK1qcnibxo1_540.pnj">
+            <div class="messagetext">
+                <li>first message text</li>
+                <li>second message text️</li>
+            </div>
+        </div><!-- // .messagewrap.left -->
+        <div class="messagewrap right">
+            <div class="messagetext">
+                <li>first answer text</li>
+                <li>second answer text</li>
+                <li>third answer text</li>
+            </div>
+        </div><!-- // .messagewrap.right -->
+        
+<!--=================== ALL MESSAGES ABOVE THIS LINE ====================-->
+    </div><!-- // .messages -->
+    <div class="message-low">
+        <a href="/ask">
+            <li><i class="ti ti-mood-smile"></i><span>message...</span></li>
+            <li><i class="ti ti-microphone"></i><i class="ti ti-photo"></i></li>
+        </a>
     </div>
 </div>
+</section>
+    
+</div><!-- // .p-wrapper -->
+</div><!-- // #carousel -->
 
+</div></div><!-- // #container / #containerwrap -->
 
-<div id="main">
+</main><!-- end of main container -->
 
-<!---------------------------------------------------------------
-                            ABOUT
----------------------------------------------------------------->
-
-<div id="about" class="tabcontent about">
-
-<div class="facts">
-<!-- template: <div class="i"><h2>title</h2> info</div> -->
-    <div class="i"><h2>title</h2> info</div>
-    <div class="i"><h2>title</h2> info</div>
-    <div class="i"><h2>title</h2> info</div>
-    <div class="i"><h2>title</h2> info</div>
-    <div class="i"><h2>title</h2> info</div>
-    <div class="i"><h2>title</h2> info</div>
-</div><!-- end facts -->
-
-
-<div class="info">
-<!-- this is where your about text goes -->
-
-    this is where you put the body of your about. you can use <b>bold</b>, <i>italics</i>, <big>big</big>, <small>small</small>, <s>strikethroughs</s>, <a href="/">links</a> as well as
-    <blockquote>blockquotes</blockquote>
-
-    <p>there is no limit as it will scroll automatically. remember to close paragraphs! <s>and now for some dummy text</s> </p>
-
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer ac consequat odio, sagittis ultricies dolor. Praesent molestie et tortor eu rhoncus. Sed tristique, sapien eu posuere vulputate, metus nisl aliquam diam, id vulputate ipsum velit quis nisi. Sed nec eros risus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum a diam faucibus, tincidunt libero nec, tincidunt mauris. Maecenas semper in dui ac dapibus. Nunc et mollis diam, eget porttitor felis. Suspendisse interdum porta pretium. Nulla facilisi. Curabitur sagittis, massa id ultricies euismod, purus sapien pellentesque leo, quis ultricies mauris dolor et urna. Quisque malesuada ante nec vestibulum tempor. Quisque lobortis est ac finibus pretium. Maecenas quis hendrerit quam, bibendum finibus sem. Integer imperdiet odio eu elementum interdum.</p>
-
-</div><!-- end about text -->
-
-
-<div class="box">
-<h3>blogs</h3>
-<div class="blogs">
-<!-- you can use this section for friends or your own personal blogs -->
-    <a href="/">blog</a>
-    <a href="/">blog</a>
-    <a href="/">blog</a>
-    <a href="/">blog</a>
-    <a href="/">blog</a>
-    <a href="/">blog</a>
-</div>
-</div><!-- end other blogs -->
-
-
-<div class="box" style="top:127px;">
-    <div class="quote">
-        "Lorem ipsum dolor sit amet" short quote here
-    </div>
-</div><!-- end quote -->
-
-
-<div class="box" style="top:253px;">
-<h3>social media</h3>
-<div class="media">
-<!-- 
-between the "" is where you put a link to your account. to change the icon, go to https://fontawesome.com/icons. leave the 'fa-fw' there.
-replace the LINK in title="LINK" for what you want it to show on hover
-
-template:
-    <a href="" title="LINK">
-        [ICON CODE]
-    </a>
--->
-    <a href="" title="LINK">
-        <i class="fab fa-twitter"></i>
-    </a>
-    <a href="" title="LINK">
-        <i class="fab fa-instagram"></i>
-    </a>
-    <a href="" title="LINK">
-        <i class="fab fa-snapchat-ghost"></i>
-    </a>
-    <a href="" title="LINK">
-        <i class="fab fa-goodreads-g"></i>
-    </a>
-    <a href="" title="LINK">
-        <i class="fab fa-pinterest-p"></i>
-    </a>
-    <a href="" title="LINK">
-        <i class="fab fa-discord"></i>
-    </a>    
-</div>
-</div><!-- end social media -->
-
-</div>
-
-<!-- END ABOUT -->
-
-
-<!---------------------------------------------------------------
-                            FAQ + MESSAGE
----------------------------------------------------------------->
-
-<div id="faq" class="tabcontent faq">
-
-<!-- if you don't have any faqs and only want the ask box and the text, remove everything up to the ask box at the bottom.
-
-template:
-<div class="question">
-<i class="fas fa-question"></i>
-    <div class="q">question</div>
-<i class="far fa-comment" style="background:#fff;"></i>
-    <div class="an">here's the answer</div>
-</div>
--->
-
-<div class="question">
-<i class="fas fa-question"></i>
-    <div class="q">question</div>
-<i class="far fa-comment" style="background:#fff;"></i>
-    <div class="an">here's the answer</div>
-</div>
-
-
-<div class="question">
-<i class="fas fa-question"></i>
-    <div class="q">question</div>
-<i class="far fa-comment" style="background:#fff;"></i>
-    <div class="an">here's the answer</div>
-</div>
-
-
-<div class="question">
-<i class="fas fa-question"></i>
-    <div class="q">question</div>
-<i class="far fa-comment" style="background:#fff;"></i>
-    <div class="an">here's the answer</div>
-</div>
-
-
-<div class="question">
-<i class="fas fa-question"></i>
-    <div class="q">question</div>
-<i class="far fa-comment" style="background:#fff;"></i>
-    <div class="an">here's the answer</div>
-</div>
-
-
-<!-- if you don't want the ask box, delete this section below -->
-    <!-- optional text. delete this if you don't want any -->
-    <p style="margin-left:15px;">If you have any more questions, feel free to message me!</p>
-	<!-- end optional text -->
-<iframe frameborder="0" border="0" scrolling="no" width="530px" height="190" allowtransparency="true" src="http://www.tumblr.com/ask_form/{Name}.tumblr.com" style="background-color:transparent; overflow:hidden; margin:15px;"></iframe>
-<!-- delete up to here -->
-
-</div> 
-
-<!-- END FAQ + MESSAGE -->
-
-
-<!---------------------------------------------------------------
-                            TAGS
----------------------------------------------------------------->
-
-<div id="tags" class="tabcontent navigation">
-
-<!-- template:
-
-<div class="box">
-    <div class="t">subtitle</div>
-    <div class="tags">
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-    </div>
-</div>
-
--->
-
-<div class="tbox">
-    <div class="t">subtitle</div>
-    <div class="tags">
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-    </div><!-- end tags -->
-</div><!-- end box 1 -->
-
-
-<div class="tbox">
-    <div class="t">subtitle</div>
-    <div class="tags">
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-    </div><!-- end tags -->
-</div><!-- end box 2 -->
-
-
-<div class="tbox">
-    <div class="t">subtitle</div>
-    <div class="tags">
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-    </div><!-- end tags -->
-</div><!-- end box 3-->
-
-
-<div class="tbox">
-    <div class="t">subtitle</div>
-    <div class="tags">
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-    </div><!-- end tags -->
-</div><!-- end box 4 -->
-
-
-<div class="tbox">
-    <div class="t">subtitle</div>
-    <div class="tags">
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-        <a href="/tagged/">tag name</a>
-    </div><!-- end tags -->
-</div><!-- end box 5 -->
-
-</div>
-
-<!-- END TAGS -->
-
-
-<!---------------------------------------------------------------
-                            BLOGROLL
----------------------------------------------------------------->
-
-<div id="blogroll" class="tabcontent blogroll">
-{block:Following}{block:Followed}
-<div class="blog">
-    <img src="{FollowedPortraitURL-128}">
-    <a href="{FollowedURL}">{FollowedName}</a>
-</div>
-{/block:Followed}{/block:Following}
-</div>
-
-<!-- END BLOGROLL -->
-
-
-</div> <!-- end main -->
-
-</content>
-
-
-<!---------------------------------------------------------------
-                        DO NOT TOUCH BELOW
----------------------------------------------------------------->
-
-<!-- credit - DO NOT TOUCH -->
-
-<div class="credit">
-    <a href="http://enchantedthemes.tumblr.com" title="alydae">A.</a>
-</div>
-
-
-<!-- scripts - DO NOT TOUCH -->
-
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
-
-<script src="https://static.tumblr.com/rzl30kg/eAxm7a751/jquery.style-my-tooltips.js"></script>
 <script>
-   (function($){
-       $(document).ready(function(){
-           $("[title]").style_my_tooltips({
-               tip_follows_cursor:true,
-               tip_delay_time:200,
-               tip_fade_speed:300
-           }
-               );
-       });
-   })(jQuery);
-</script>
 
-<script>
-function openContent(evt, contentName) {
-    var i, tabcontent, tablinks;
-    tabcontent = document.getElementsByClassName("tabcontent");
-    for (i = 0; i < tabcontent.length; i++) {
-        tabcontent[i].style.display = "none";
+// tooltips
+tippy('[title]', {
+    theme: 'custom',
+    arrow: false,
+    followCursor: true,
+    delay: 100,
+    placement: 'top',
+    offset: "0, 5",
+    zIndex: 9999999999,
+    maxWidth: 400,
+ 
+    content(reference) {
+      const title = reference.getAttribute('title');
+      reference.removeAttribute('title');
+      return title;
+    },
+ });
+
+// tumblr controls
+$(document).ready(function(){
+      $('a#controlsbutton').click(function(){
+         $('body').toggleClass('controls-click');
+    });
+});
+
+// searchbar
+$(document).ready(function(){
+      $('a#searchbutton').click(function(){
+         $('body').toggleClass('search-click');
+    });
+});
+$(document).ready(function(){
+   $('.search').submit(function(event){
+       var value = $('input:first').val();
+       location.replace('http://{Name}.tumblr.com/search/' + value);
+   });
+});
+
+// tumblr controls
+$(document).ready(function(){
+      $('button.highlights').click(function(){
+         $('body').toggleClass('highlights-click');
+    });
+});
+
+// day/night mode
+const toggle = document.getElementById("theme-toggle");
+
+toggle.onclick = function () {
+// add class to html and make transition snappy
+    document.documentElement.classList.add("theme-transition");
+// alright lets retrive the info from data-theme
+    let currentTheme = document.documentElement.getAttribute("data-theme");
+// if it's dark already, let's go into the light
+    let targetTheme = "light";
+// but if it is light let's toggle dark mode
+    if (currentTheme === "light") {
+        targetTheme = "dark";
     }
-    tablinks = document.getElementsByClassName("tablinks");
-    for (i = 0; i < tablinks.length; i++) {
-        tablinks[i].className = tablinks[i].className.replace(" active", "");
+// ok now that theme has been toggled, get rid of snappy transition
+    window.setTimeout(function () {
+        document.documentElement.classList.remove("theme-transition");
+    }, 50);
+// we're going to save our theme preference now
+    document.documentElement.setAttribute("data-theme", targetTheme);
+    localStorage.setItem("theme", targetTheme);
+};
+
+// remove empty p tags
+for (const p of document.querySelectorAll('p')) {
+    if (p.innerHTML.trim() === '') {
+       p.remove()
     }
-    document.getElementById(contentName).style.display = "block";
-    evt.currentTarget.className += " active";
 }
-document.getElementById("defaultOpen").click();
-</script>
 
+</script>
 
 </body>
 </html>
